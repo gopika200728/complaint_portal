@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .container {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            margin: 10px 0; /* space between buttons */
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn-back {
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            color: #333;
+        }
+
+        .btn-submit {
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Complaint Submitted Successfully</h2>
+
+        <p>Your Complaint ID</p>
+
+        <h3>{{ cid }}</h3>
+
+        <br>
+
+        <!-- Back Button -->
+        <button class="btn btn-back" onclick="window.history.back();">
+            Back
+        </button>
+
+        <br> <!-- Space between buttons -->
+
+        <!-- Submit Another Complaint Button -->
+        <button class="btn btn-submit" onclick="window.location.href='http://localhost:5000/Complaint'">
+            Submit Another Complaint
+        </button>
+
+    </div>
+
+</body>
+
+</html>

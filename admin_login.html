@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Admin Login</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', sans-serif;
+}
+
+body{
+background:url("{{ url_for('static', filename='Pictures/img4.jpg') }}") no-repeat center center/cover;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+position:relative;
+}
+
+/* LIGHT OVERLAY */
+body::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(255,255,255,0.6);
+z-index:0;
+}
+
+/* 🔥 NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:#d60afa;
+color:white;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+}
+
+.nav-links{
+display:flex;
+align-items:center;
+}
+
+.nav-links a{
+margin-left:20px;
+text-decoration:none;
+color:white;
+font-weight:500;
+padding:6px 10px;
+border-radius:5px;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+background:rgba(255,255,255,0.2);
+}
+
+/* DROPDOWN */
+.dropdown{
+position:relative;
+}
+
+.dropdown-content{
+display:none;
+position:absolute;
+top:35px;
+background:white;
+min-width:150px;
+border-radius:5px;
+box-shadow:0 5px 10px rgba(0,0,0,0.2);
+}
+
+.show{
+display:block;
+}
+
+.dropdown-content a{
+display:block;
+padding:10px;
+color:black;
+}
+
+.dropdown-content a:hover{
+background:#f1f1f1;
+}
+
+/* HEADER (same as student login) */
+header{
+background:#6a0dad;
+color:white;
+text-align:center;
+padding:20px;
+font-size:22px;
+box-shadow:0 3px 10px rgba(0,0,0,0.2);
+position:relative;
+z-index:1;
+}
+
+/* LOGIN BOX */
+.container{
+width:400px;
+margin:80px auto;
+background:rgba(255,255,255,0.95);
+padding:30px;
+border-radius:12px;
+box-shadow:
+0 10px 25px rgba(0,0,0,0.2),
+0 0 40px rgba(0,150,255,0.4);
+position:relative;
+z-index:1;
+}
+
+/* TITLE WITH EMOJI */
+.container h2{
+color:#6a0dad;
+text-align:center;
+margin-bottom:20px;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:8px;
+}
+
+/* INPUT */
+input{
+width:100%;
+padding:10px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+input:focus{
+outline:none;
+border-color:#6a0dad;
+box-shadow:0 0 5px rgba(106,13,173,0.3);
+}
+
+/* BUTTON */
+button{
+width:100%;
+padding:10px;
+border:none;
+border-radius:6px;
+background:#6a0dad;
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+button:hover{
+background:#4b0780;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- 🔥 NAVBAR -->
+<div class="navbar">
+<div class="logo">Safety Portal</div>
+
+<div class="nav-links">
+
+<a href="/">Home</a>
+
+<div class="dropdown">
+<a href="#" onclick="toggleDropdown(event)">Login ▼</a>
+<div id="dropdownMenu" class="dropdown-content">
+<a href="/Stu_Login">Student Login</a>
+<a href="/admin">Admin Login</a>
+</div>
+</div>
+
+<a href="/UserLogin">Sign Up</a>
+<a href="contact.html">Contact Us</a>
+
+</div>
+</div>
+
+<!-- 🔥 HEADER -->
+<header>  
+<h1>Student Safety Complaint Portal</h1>
+</header>
+
+<!-- 🔥 ADMIN LOGIN -->
+<div class="container">
+
+<h2>
+<span>🧑‍💼</span>
+Admin Login
+</h2>
+
+<form action="/login" method="POST">
+
+<input type="text" name="username" placeholder="Username">
+
+<input type="password" name="password" placeholder="Password">
+
+<button type="submit">Login</button>
+
+</form>
+
+</div>
+
+<!-- 🔥 JS DROPDOWN FIX -->
+<script>
+function toggleDropdown(event){
+event.preventDefault();
+document.getElementById("dropdownMenu").classList.toggle("show");
+}
+
+window.onclick = function(e){
+if (!e.target.matches('.dropdown a')) {
+var dropdown = document.getElementById("dropdownMenu");
+if (dropdown.classList.contains('show')) {
+dropdown.classList.remove('show');
+}
+}
+}
+</script>
+
+</body>
+</html>

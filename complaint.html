@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Student Safety Complaint Portal</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', sans-serif;
+}
+
+/* 🎓 STUDENT COLLEGE BACKGROUND */
+body{
+background:url("static/pictures/img13.jpg") no-repeat center center/cover;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+position:relative;
+}
+
+/* LIGHT OVERLAY */
+body::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(255,255,255,0.7);
+z-index:0;
+}
+
+/* 🔥 NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:#d60afa;
+color:white;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+}
+
+.nav-links{
+display:flex;
+align-items:center;
+}
+
+.nav-links a{
+margin-left:20px;
+text-decoration:none;
+color:white;
+font-weight:500;
+padding:6px 12px;
+border-radius:5px;
+transition:0.3s;
+}
+
+/* HOVER + CLICK FEEL */
+.nav-links a:hover{
+background:rgba(255,255,255,0.25);
+}
+
+/* HEADER */
+header{
+background:#6a0dad;
+color:white;
+text-align:center;
+padding:20px;
+font-size:22px;
+box-shadow:0 3px 10px rgba(0,0,0,0.2);
+position:relative;
+z-index:1;
+}
+
+/* CONTAINER */
+.container{
+width:450px;
+margin:50px auto;
+background:rgba(255,255,255,0.95);
+padding:30px;
+border-radius:12px;
+box-shadow:
+0 10px 25px rgba(0,0,0,0.2),
+0 0 40px rgba(0,150,255,0.4);
+position:relative;
+z-index:1;
+}
+
+/* TITLE */
+.container h2{
+text-align:center;
+color:#6a0dad;
+margin-bottom:20px;
+}
+
+/* INPUTS */
+input, textarea{
+width:100%;
+padding:10px;
+margin-bottom:12px;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:14px;
+}
+
+input:focus, textarea:focus{
+outline:none;
+border-color:#6a0dad;
+box-shadow:0 0 5px rgba(106,13,173,0.3);
+}
+
+/* BUTTONS */
+button{
+padding:10px 20px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-weight:600;
+background:#6a0dad;
+color:white;
+transition:0.3s;
+}
+
+button:hover{
+background:#4b0780;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- 🔥 NAVBAR -->
+<div class="navbar">
+<div class="logo">Student Portal</div>
+
+<div class="nav-links">
+<a href="/">Home</a>
+<a href="/Complaint">Complaint</a>
+<a href="/ViewComplaint">View Complaint</a>
+<a href="/">Logout</a>
+</div>
+</div>
+
+<!-- HEADER -->
+<header>
+<h1>Student Safety Complaint Portal</h1>
+</header>
+
+<!-- FORM -->
+<div class="container">
+
+<h2>Submit Complaint</h2>
+
+<form action="/submit" method="POST" enctype="multipart/form-data">
+
+<input type="text" name="name" placeholder="Your Name" required>
+
+<input type="email" name="email" placeholder="Email Address" required>
+
+<textarea name="complaint" placeholder="Write complaint" required></textarea>
+
+<label>Upload Evidence</label>
+<input type="file" name="image">
+
+<div style="display:flex; justify-content:space-between; gap:30px;">
+
+<button type="button" onclick="history.back()">Back</button>
+
+<button type="submit">Submit</button>
+
+</div>
+
+</form>
+
+</div>
+
+</body>
+</html>

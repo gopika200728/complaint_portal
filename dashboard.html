@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<h1 style="text-align:center;">Complaint Dashboard</h1>
+
+<table>
+
+<tr>
+<th>ID</th>
+<th>Complaint ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Complaint</th>
+<th>Evidence</th>
+</tr>
+
+{% for c in complaints %}
+
+<tr>
+<td>{{c[0]}}</td>
+<td>{{c[1]}}</td>
+<td>{{c[2]}}</td>
+<td>{{c[3]}}</td>
+<td>{{c[4]}}</td>
+<td><a href="file:///D:/women/uploads/pexels-george-desipris-1709038.jpg">{{c[5]}}</a></td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br><br>
+
+
+<div style="text-align:center;">
+<button type="button" onclick="history.back()" style="width:auto; padding:8px 18px;">
+Back
+</button>
+</div>
+
+</body>
+</html>

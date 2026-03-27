@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Contact Us</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', sans-serif;
+}
+
+body{
+background:url("{{ url_for('static', filename='Pictures/img4.jpg') }}") no-repeat center center/cover;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+position:relative;
+}
+
+/* LIGHT OVERLAY */
+body::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(255,255,255,0.6);
+z-index:0;
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:#d60afa;
+color:white;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+}
+
+.nav-links{
+display:flex;
+align-items:center;
+}
+
+.nav-links a{
+margin-left:20px;
+text-decoration:none;
+color:white;
+font-weight:500;
+padding:6px 10px;
+border-radius:5px;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+background:rgba(255,255,255,0.2);
+}
+
+/* DROPDOWN */
+.dropdown{
+position:relative;
+}
+
+.dropdown-content{
+display:none;
+position:absolute;
+top:35px;
+background:white;
+min-width:150px;
+border-radius:5px;
+box-shadow:0 5px 10px rgba(0,0,0,0.2);
+}
+
+.show{
+display:block;
+}
+
+.dropdown-content a{
+display:block;
+padding:10px;
+color:black;
+}
+
+.dropdown-content a:hover{
+background:#f1f1f1;
+}
+
+/* HEADER */
+header{
+background:#6a0dad;
+color:white;
+text-align:center;
+padding:20px;
+font-size:22px;
+box-shadow:0 3px 10px rgba(0,0,0,0.2);
+position:relative;
+z-index:1;
+}
+
+/* CONTACT BOX */
+.container{
+width:500px;
+margin:60px auto;
+background:rgba(255,255,255,0.95);
+padding:30px;
+border-radius:12px;
+box-shadow:
+0 10px 25px rgba(0,0,0,0.2),
+0 0 40px rgba(0,150,255,0.4);
+position:relative;
+z-index:1;
+}
+
+/* TITLE */
+.container h2{
+text-align:center;
+color:#6a0dad;
+margin-bottom:20px;
+}
+
+/* INFO */
+.contact-info{
+margin-bottom:20px;
+}
+
+.contact-info p{
+margin:8px 0;
+font-size:15px;
+}
+
+/* FORM */
+input, textarea{
+width:100%;
+padding:10px;
+margin-bottom:12px;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+input:focus, textarea:focus{
+outline:none;
+border-color:#6a0dad;
+box-shadow:0 0 5px rgba(106,13,173,0.3);
+}
+
+/* BUTTON */
+button{
+width:100%;
+padding:10px;
+border:none;
+border-radius:6px;
+background:#6a0dad;
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+button:hover{
+background:#4b0780;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<div class="logo">Safety Portal</div>
+
+<div class="nav-links">
+
+<a href="/">Home</a>
+
+<div class="dropdown">
+<a href="#" onclick="toggleDropdown(event)">Login ▼</a>
+<div id="dropdownMenu" class="dropdown-content">
+<a href="/stu_login">Student Login</a>
+<a href="/admin">Admin Login</a>
+</div>
+</div>
+
+<a href="/UserLogin">Sign Up</a>
+<a href="/contact">Contact Us</a>
+
+</div>
+</div>
+
+<!-- HEADER -->
+<header>
+<h1>Student Safety Complaint Portal</h1>
+</header>
+
+<!-- CONTACT -->
+<div class="container">
+
+<h2>📞 Contact Us</h2>
+
+<div class="contact-info">
+<p><b>College:</b> XYZ Engineering College</p>
+<p><b>Email:</b> safety@xyzcollege.edu</p>
+<p><b>Phone:</b> +91 98765 43210</p>
+<p><b>Address:</b> Chennai, Tamil Nadu, India</p>
+</div>
+
+<form>
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Your Email">
+
+<textarea rows="4" placeholder="Your Message"></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+</div>
+
+<!-- JS DROPDOWN -->
+<script>
+function toggleDropdown(event){
+event.preventDefault();
+document.getElementById("dropdownMenu").classList.toggle("show");
+}
+
+window.onclick = function(e){
+if (!e.target.matches('.dropdown a')) {
+var dropdown = document.getElementById("dropdownMenu");
+if (dropdown.classList.contains('show')) {
+dropdown.classList.remove('show');
+}
+}
+}
+</script>
+
+</body>
+</html>

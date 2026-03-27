@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Student Safety Complaint Portal</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>  
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI', sans-serif;
+}
+
+body{
+background:url("{{ url_for('static', filename='Pictures/img4.jpg') }}") no-repeat center center/cover;
+min-height:100vh;
+display:flex;
+flex-direction:column;
+position:relative;
+}
+
+/* LIGHT OVERLAY */
+body::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(255,255,255,0.6);
+z-index:0;
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:#d60afa;
+color:white;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+}
+
+.nav-links{
+display:flex;
+align-items:center;
+}
+
+.nav-links a{
+margin-left:20px;
+text-decoration:none;
+color:white;
+font-weight:500;
+padding:6px 10px;
+border-radius:5px;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+background:rgba(255,255,255,0.2);
+}
+
+/* DROPDOWN */
+.dropdown{
+position:relative;
+}
+
+.dropdown-content{
+display:none;
+position:absolute;
+top:35px;
+background:white;
+min-width:150px;
+border-radius:5px;
+box-shadow:0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* SHOW CLASS */
+.show{
+display:block;
+}
+
+.dropdown-content a{
+display:block;
+padding:10px;
+color:black;
+}
+
+.dropdown-content a:hover{
+background:#f1f1f1;
+}
+
+/* HEADER */
+header{
+background:#6a0dad;
+color:white;
+text-align:center;
+padding:20px;
+font-size:22px;
+box-shadow:0 3px 10px rgba(0,0,0,0.2);
+position:relative;
+z-index:1;
+}
+
+/* CONTAINER */
+.container{
+width:420px;
+margin:40px auto;
+background:rgba(255,255,255,0.95);
+padding:35px;
+border-radius:12px;
+box-shadow:
+0 10px 25px rgba(0,0,0,0.2),
+0 0 40px rgba(0,150,255,0.4);
+position:relative;
+z-index:1;
+}
+
+/* HEADING */
+.container h2{
+color:#6a0dad;
+margin-bottom:20px;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+}
+
+/* FORM */
+.form-group{
+margin-bottom:10px;
+}
+
+label{
+font-weight:600;
+color:#333;
+}
+
+input, select{
+width:100%;
+padding:10px;
+margin-top:5px;
+border:1px solid #ccc;
+border-radius:6px;
+}
+
+input:focus, select:focus{
+outline:none;
+border-color:#6a0dad;
+box-shadow:0 0 5px rgba(106,13,173,0.3);
+}
+
+/* BUTTON */
+button{
+padding:10px 20px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-weight:600;
+background:#6a0dad;
+color:white;
+}
+
+button:hover{
+background:#4b0780;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<div class="logo">Safety Portal</div>
+
+<div class="nav-links">
+
+<a href="/">Home</a>
+
+<div class="dropdown">
+<a href="#" onclick="toggleDropdown(event)">Login ▼</a>
+<div id="dropdownMenu" class="dropdown-content">
+<a href="/Stu_Login">Student Login</a>
+<a href="/admin">Admin Login</a>
+</div>
+</div>
+
+<a href="/UserLogin">Sign Up</a>
+<a href="contact.html">Contact Us</a>
+
+</div>
+</div>
+
+<header>
+<h1>Student Safety Complaint Portal</h1>
+</header>
+
+<div class="container">
+
+<center>
+<h2>
+<span style="font-size:22px;">👤</span>
+New User Registration
+</h2>
+</center>
+
+<form action="/submit1" method="POST" enctype="multipart/form-data">
+
+<div class="form-group">
+<label>FIRST NAME</label><br>
+<input type="text" name="First_Name" maxlength="30">
+</div>
+
+<br>
+
+<div class="form-group">
+<label>LAST NAME</label><br>
+<input type="text" name="Last_Name" maxlength="30">
+</div>
+
+<br>
+
+<div class="form-group">
+<label>DEPARTMENT</label><br>
+<select name="dept">
+<option value="">--Select Department--</option>
+<option value="CSE">CSE</option>
+<option value="IT">IT</option>
+<option value="AIDS">AI&DS</option>
+<option value="AIML">AI&ML</option>
+<option value="ECE">ECE</option>
+<option value="EEE">EEE</option>
+<option value="MECH">MECH</option>
+</select>
+</div>
+
+<br>
+
+<div class="form-group">
+<label>YEAR</label><br>
+<select name="year">
+<option value="">--Select Year--</option>
+<option value="1">I Year</option>
+<option value="2">II Year</option>
+<option value="3">III Year</option>
+<option value="4">IV Year</option>
+<option value="5">others</option>
+</select>
+</div>
+
+<br>
+
+<div class="form-group">
+<label>USERNAME</label><br>
+<input type="text" placeholder="Username" name="Username">
+</div>
+
+<br>
+
+<div class="form-group">
+<label>PASSWORD</label><br>
+<input type="password" placeholder="Password" name="Password">
+</div>
+
+<br>
+
+<div class="form-group">
+<label>CONFIRM PASSWORD</label><br>
+<input type="password" placeholder="Re-enter password" name="ConfirmPassword">
+</div>
+
+<br><br>
+
+<div style="display:flex; justify-content:space-between; gap:200px; margin-top:20px;">
+
+<button type="button" onclick="window.location.href='/'">Back</button>
+
+<button type="submit">Submit</button>
+
+</div>
+
+</form>
+
+</div>
+
+<!-- 🔥 JS FOR CLICK DROPDOWN -->
+<script>
+function toggleDropdown(event){
+event.preventDefault();
+document.getElementById("dropdownMenu").classList.toggle("show");
+}
+
+// close when clicking outside
+window.onclick = function(e){
+if (!e.target.matches('.dropdown a')) {
+var dropdown = document.getElementById("dropdownMenu");
+if (dropdown.classList.contains('show')) {
+dropdown.classList.remove('show');
+}
+}
+}
+</script>
+
+</body>
+</html>
